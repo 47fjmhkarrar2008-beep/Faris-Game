@@ -12,13 +12,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-
-    
+      - name: Install Gradle 8.7
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q gradle-8.7-bin.zip
+          echo "$PWD/gradle-8.7/bin" >> $GITHUB_PATH
       - name: Build Release AAB
-        uses: gradle/gradle-build-action@v3
-        with:
-          arguments: bundleRelease
-          build-root-directory: Faris_x5f_KotlinDSL
+        run: gradle bundleRelease --stacktrace
+        working-directory: Faris_x5f_KotlinDSL
       - name: Upload AAB
         uses: actions/upload-artifact@v4
         with:
